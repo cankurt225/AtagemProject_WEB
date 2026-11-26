@@ -1,0 +1,41 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap grid12">
+    <div class="logo-tile">
+      <img src="/logo.jpg" alt="ATA-GEM Project Team logosu" width="640" height="640" loading="lazy" decoding="async" />
+    </div>
+    <p class="about">
+      Endüstri Mühendisliği'nin alanlarını keşfeden, yöntemlerini öğrenen ve bunları gerçek projelerle
+      deneyimlemek isteyen öğrencilerden oluşan bir proje takımıyız.
+    </p>
+    <nav class="menu" aria-label="Alt menü">
+      <ul>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#yayinlar">Yayınlar</a></li>
+      </ul>
+    </nav>
+    <p class="mono legal">© {year} ATA-GEM Proje Takımı</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--dark); color: var(--white); padding-block: 64px 32px; border-top: 1px solid var(--line-dark); }
+  .grid12 { row-gap: 32px; align-items: start; }
+  /* JPG beyaz zeminli: koyu zeminde açık renkli bir alan içinde */
+  .logo-tile { grid-column: 1 / span 2; background: var(--white); padding: 8px; width: 112px; border-radius: var(--radius); }
+  .logo-tile img { width: 100%; height: auto; }
+  .about { grid-column: 1 / -1; margin: 0; max-width: 46ch; color: var(--gray-on-dark); }
+  .menu { grid-column: 1 / -1; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .menu a { text-decoration: none; padding-block: 8px; border-bottom: 1px solid transparent; }
+  .menu a:hover { border-bottom-color: var(--orange); }
+  .legal { grid-column: 1 / -1; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line-dark); color: var(--gray-on-dark); }
+  @media (min-width: 768px) {
+    .logo-tile { grid-column: 1 / span 2; }
+    .about { grid-column: 3 / span 5; }
+    .menu { grid-column: 9 / -1; justify-self: end; }
+  }
+</style>

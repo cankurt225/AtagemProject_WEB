@@ -1,0 +1,106 @@
+---
+const focus = [
+  {
+    no: '01',
+    title: 'Çalışma ve kariyer alanları',
+    text: "Endüstri Mühendisliği'nin hangi alanlarda çalıştığını ve hangi kariyer yollarına açıldığını keşfediyoruz.",
+  },
+  {
+    no: '02',
+    title: 'Yazılım ve yöntemler',
+    text: 'Sektörde kullanılan yazılımları ve yöntemleri öğreniyoruz.',
+  },
+  {
+    no: '03',
+    title: 'Gerçek projeler',
+    text: 'Öğrendiklerimizi gerçek projelerle deneyimlemek istiyoruz.',
+  },
+];
+---
+<section id="hakkimizda" class="team light" aria-labelledby="team-title">
+  <div class="wrap grid12">
+    <div class="rail" aria-hidden="true"><span class="node"></span></div>
+    <div class="body">
+      <p class="mono label">01 — Takım</p>
+      <h2 id="team-title">ATA-GEM Proje Takımı</h2>
+      <p class="lead">
+        Endüstri Mühendisliği'nin çalışma ve kariyer alanlarını keşfeden, sektörde kullanılan yazılım ve
+        yöntemleri öğrenen ve bunları gerçek projelerle deneyimlemek isteyen öğrencilerden oluşan bir ekibiz.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projeler">Projeler</a>
+        <a class="btn btn-ghost" href="#yayinlar">Yayınlar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="focus light" aria-labelledby="focus-title">
+  <div class="wrap grid12">
+    <div class="rail rail-end" aria-hidden="true"></div>
+    <div class="body">
+      <p class="mono label">02 — Odak</p>
+      <h2 id="focus-title">Çalışma odağımız</h2>
+    </div>
+    <ol class="rows">
+      {focus.map((f) => (
+        <li class="row">
+          <span class="mono row-no">{f.no}</span>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .light { background: var(--white); color: var(--navy); position: relative; }
+  .team { padding-block: var(--section); }
+  .focus { padding-bottom: var(--section); }
+  .label { margin: 0 0 16px; color: var(--orange-text); }
+  h2 { font-size: clamp(32px, 3.4vw, 48px); font-stretch: 110%; line-height: 1.1; padding-top: 0.06em; }
+
+  /* Giriş sahnesinden gelen turuncu çizgi solda devam eder */
+  .rail { grid-column: 1; position: relative; }
+  .rail::before {
+    content: ''; position: absolute; left: 5px; width: 2px; background: var(--orange);
+    top: calc(var(--section) * -1); bottom: calc(var(--section) * -1);
+  }
+  .rail-end::before { top: calc(var(--section) * -1); bottom: auto; height: calc(var(--section) + 24px); }
+  .node {
+    position: absolute; left: 0; top: 6px; width: 12px; height: 12px;
+    background: var(--white); border: 2px solid var(--orange);
+  }
+  @media (max-width: 767px) { .light > .grid12 { grid-template-columns: 24px minmax(0, 1fr); } }
+  .body { grid-column: 2 / -1; }
+  @media (min-width: 768px) { .body { grid-column: 2 / span 8; } }
+
+  .lead { margin: 24px 0 0; max-width: 44ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--navy); }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+    font: 600 16px/1 var(--f-body); text-decoration: none; border-radius: var(--radius);
+    border: 1px solid var(--navy); transition: background-color 0.2s, color 0.2s;
+  }
+  .btn-primary { background: var(--orange); border-color: var(--orange); color: var(--dark); }
+  .btn-primary:hover { background: var(--dark); border-color: var(--dark); color: var(--white); }
+  .btn-ghost { color: var(--navy); }
+  .btn-ghost:hover { background: var(--navy); color: var(--white); }
+
+  .rows { grid-column: 1 / -1; list-style: none; margin: 64px 0 0; padding: 0; border-top: 1px solid var(--line-light); }
+  .row {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter);
+    padding-block: 32px; border-bottom: 1px solid var(--line-light); align-items: baseline;
+  }
+  .row-no { grid-column: 1; color: var(--orange-text); }
+  .row h3 { grid-column: 2 / -1; font-size: clamp(24px, 3vw, 44px); font-stretch: 112%; line-height: 1.1; padding-top: 0.06em; }
+  .row p { grid-column: 2 / -1; margin: 12px 0 0; color: var(--gray-on-light); max-width: 40ch; }
+  @media (min-width: 768px) {
+    .rows { margin-top: 80px; }
+    .row { grid-template-columns: repeat(12, minmax(0, 1fr)); padding-block: 48px; }
+    .row-no { grid-column: 2; }
+    .row h3 { grid-column: 3 / span 5; }
+    .row p { grid-column: 9 / -1; margin: 0; }
+  }
+</style>

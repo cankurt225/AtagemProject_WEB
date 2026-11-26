@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+
+# Yerel araç ayarları
+.claude/
+
+# Örnek ve önizleme dosyaları (depoya girmez)
+atagem-web/
+atagem-onizleme.html
+site.zip

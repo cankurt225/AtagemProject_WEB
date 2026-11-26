@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import Team from '../components/sections/Team.astro';
+import Projects from '../components/sections/Projects.astro';
+import Publications from '../components/sections/Publications.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base
+  title="ATA-GEM Proje Takımı"
+  description="Endüstri Mühendisliği'nin çalışma ve kariyer alanlarını keşfeden, yöntemleri gerçek projelerle deneyimleyen öğrenci proje takımı."
+>
+  <Intro />
+  <main>
+    <Team />
+    <Projects />
+    <Publications />
+  </main>
+  <Footer />
+  <script>
+    import { initReveal } from '../scripts/reveal.js';
+    initReveal();
+  </script>
+</Base>
